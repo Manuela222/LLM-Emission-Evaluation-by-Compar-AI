@@ -1,0 +1,43 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rapport — LLM Green AI</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"; margin: 2rem; background:#f8fafc; color:#0f172a;}
+    h1 { margin-bottom:0.25rem; }
+    .subtitle { color:#475569; margin-bottom:1.5rem; }
+    .kpis { display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
+    .card { background:white; border:1px solid #e2e8f0; border-radius:12px; padding:1rem; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    pre { background:#0b1021; color:#e2e8f0; padding:1rem; border-radius:12px; overflow:auto; }
+    table { width:100%; border-collapse: collapse; }
+    th, td { border-bottom:1px solid #e2e8f0; padding: 8px 10px; text-align:left; }
+    tr:nth-child(even) { background: #f1f5f9; }
+  </style>
+</head>
+<body>
+  <h1>Rapport — LLM Green AI</h1>
+  <div class="subtitle">Généré le {generated_at} • Lignes: {n_rows} • Colonnes: {n_cols}</div>
+
+  <div class="kpis">
+    <div class="card">
+      <h3>Résumé statistique</h3>
+      <p>Statistiques des métriques clés (médiane, moyenne, min, max) lorsque disponibles :</p>
+      <pre>{stats_json}</pre>
+    </div>
+    <div class="card">
+      <h3>Notes</h3>
+      <p>Ce rapport est un aperçu statique. Pour une exploration interactive, utilisez l'app Streamlit fournie.</p>
+    </div>
+    <div class="card">
+      <h3>Réplicabilité</h3>
+      <p>Conservez ce fichier avec l’export CSV des données filtrées pour tracer l’audit.</p>
+    </div>
+  </div>
+
+  <h2>Échantillon des données filtrées (jusqu’à 50 premières lignes)</h2>
+  {table_html}
+</body>
+</html>

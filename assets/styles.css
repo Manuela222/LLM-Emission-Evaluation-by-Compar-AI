@@ -1,0 +1,25 @@
+
+:root {
+  --brand-primary: #2B59C3;
+  --brand-accent: #00C389;
+  --brand-text: #0f172a;
+}
+.stApp { background: #f8fafc; color: var(--brand-text); }
+h1, h2, h3 { letter-spacing: 0.2px; }
+h1::after {
+  content: "";
+  display: block;
+  height: 4px;
+  width: 80px;
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
+  border-radius: 999px;
+  margin-top: 8px;
+}
+.dataframe tbody tr:hover { background: #eef2ff; }
+.stDownloadButton button, .stButton button {
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 0.6rem 1rem;
+}
+/* Add subtle card feel around each column group */
+.block-container { padding-top: 1.2rem; }
